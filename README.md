@@ -10,4 +10,11 @@ node main.ts
 ```
 
 The entrypoint writes the entry sentence to `/output/entry.txt` (UTF-8, no
-quotes, no trailing newline). It reads no input and prints nothing else.
+trailing newline, no quotes, no other output).
+
+## Files
+
+- `main.ts` — the entrypoint the grader runs.
+- `LICENSE` — MIT license text.
+- `.makefun/owner.json` — wallet claim file proving the repository is the
+  entrant's.
