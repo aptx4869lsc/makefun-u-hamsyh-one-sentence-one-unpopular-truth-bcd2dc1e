@@ -10,11 +10,7 @@ const SENTENCE =
 
 function main(): void {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  fs.writeFileSync(
-    `${OUTPUT_DIR}/entry.txt`,
-    SENTENCE,
-    { encoding: "utf8" }
-  );
+  fs.writeFileSync(`${OUTPUT_DIR}/entry.txt`, SENTENCE, "utf8");
 }
 
 main();

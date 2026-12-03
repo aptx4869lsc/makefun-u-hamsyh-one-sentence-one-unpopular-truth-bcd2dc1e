@@ -10,10 +10,4 @@ node main.ts
 ```
 
 The entrypoint writes the entry sentence to `/output/entry.txt` (UTF-8, no
-trailing newline, no quotes). It reads no input and prints nothing else.
-
-## Files
-
-- `main.ts` — entrypoint (Node.js 22 built-ins only).
-- `LICENSE` — MIT.
-- `.makefun/owner.json` — wallet claim file proving the repository.
+quotes, no trailing newline). It reads no input and prints nothing else.
