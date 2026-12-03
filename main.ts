@@ -11,9 +11,9 @@ const SENTENCE =
 function main(): void {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   fs.writeFileSync(
-    OUTPUT_DIR + "/entry.txt",
+    `${OUTPUT_DIR}/entry.txt`,
     SENTENCE,
-    { encoding: "utf8" },
+    { encoding: "utf8" }
   );
 }
 
