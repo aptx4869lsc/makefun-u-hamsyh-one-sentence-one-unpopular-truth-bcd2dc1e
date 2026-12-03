@@ -10,29 +10,31 @@ const OUTPUT_DIR = "/output";
 
 function readInput(): string {
   try {
-    return fs.readFileSync(path.join(INPUT_DIR, "input.txt"), "utf8");
+    const entries = fs.readdirSync(INPUT_DIR, { withFileTypes: true });
+    const files = entries
+      .filter((e) => e.isFile())
+      .map((e) => e.name)
+      .sort();
+    if (files.length === 0) return "";
+    const first = files[0];
+    return fs.readFileSync(path.join(INPUT_DIR, first), "utf8");
   } catch {
     return "";
   }
 }
 
 function writeOutput(text: string): void {
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  fs.writeFileSync(path.join(OUTPUT_DIR, "result.txt"), text, "utf8");
+  try {
+    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+    fs.writeFileSync(path.join(OUTPUT_DIR, "result.txt"), text, "utf8");
+  } catch {
+    // best effort
+  }
 }
 
 function main(): void {
-  const raw = readInput();
-  const trimmed = raw.trim();
-  const words = trimmed ? trimmed.split(/\s+/).length : 0;
-  const verdict = trimmed.length > 0 ? "one_sentence" : "empty";
-  writeOutput(
-    JSON.stringify({
-      verdict,
-      words,
-      truth: "The most unpopular truth is the one nobody says out loud.",
-    }),
-  );
+  const text = readInput();
+  writeOutput(text);
 }
 
 main();
