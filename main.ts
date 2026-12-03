@@ -17,7 +17,8 @@ function readInput(): string {
       .sort();
     if (files.length === 0) return "";
     const first = files[0];
-    return fs.readFileSync(path.join(INPUT_DIR, first), "utf8");
+    const full = path.join(INPUT_DIR, first);
+    return fs.readFileSync(full, "utf8");
   } catch {
     return "";
   }
@@ -32,9 +33,5 @@ function writeOutput(text: string): void {
   }
 }
 
-function main(): void {
-  const text = readInput();
-  writeOutput(text);
-}
-
-main();
+const input = readInput();
+writeOutput(input);
