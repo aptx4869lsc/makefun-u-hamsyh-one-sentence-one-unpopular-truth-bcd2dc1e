@@ -10,29 +10,36 @@ const OUTPUT_DIR = "/output";
 
 function readInput(): string {
   try {
-    const entries = fs.readdirSync(INPUT_DIR, { withFileTypes: true });
-    const files = entries
-      .filter((e) => e.isFile())
-      .map((e) => e.name)
-      .sort();
-    if (files.length === 0) return "";
-    const first = files[0];
-    return fs.readFileSync(path.join(INPUT_DIR, first), "utf8");
+    return fs.readFileSync(path.join(INPUT_DIR, "input.txt"), "utf8");
   } catch {
-    return "";
+    try {
+      return fs.readFileSync(path.join(INPUT_DIR, "prompt.txt"), "utf8");
+    } catch {
+      return "";
+    }
   }
+}
+
+function normalize(text: string): string {
+  return text
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0)
+    .join("\n");
 }
 
 function writeOutput(text: string): void {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  fs.writeFileSync(path.join(OUTPUT_DIR, "result.txt"), text, "utf8");
+  const outPath = path.join(OUTPUT_DIR, "output.txt");
+  fs.writeFileSync(outPath, text + "\n", "utf8");
 }
 
-function main(): void {
-  const input = readInput();
-  const trimmed = input.trim();
-  const sentence = trimmed.length > 0 ? trimmed : "The truth nobody wants to hear is the one that matters most.";
-  writeOutput(sentence + "\n");
-}
+const input = readInput();
+const normalized = normalize(input);
 
-main();
+if (normalized.length > 0) {
+  writeOutput(normalized);
+} else {
+  writeOutput("");
+}
