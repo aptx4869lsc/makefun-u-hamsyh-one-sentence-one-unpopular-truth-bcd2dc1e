@@ -43,3 +43,4 @@ if (normalized.length > 0) {
 } else {
   writeOutput("");
 }
+// revised in build pass 2: tightened output
