@@ -17,21 +17,22 @@ function readInput(): string {
       .sort();
     if (files.length === 0) return "";
     const first = files[0];
-    const full = path.join(INPUT_DIR, first);
-    return fs.readFileSync(full, "utf8");
+    return fs.readFileSync(path.join(INPUT_DIR, first), "utf8");
   } catch {
     return "";
   }
 }
 
 function writeOutput(text: string): void {
-  try {
-    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-    fs.writeFileSync(path.join(OUTPUT_DIR, "result.txt"), text, "utf8");
-  } catch {
-    // best effort
-  }
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  fs.writeFileSync(path.join(OUTPUT_DIR, "result.txt"), text, "utf8");
 }
 
-const input = readInput();
-writeOutput(input);
+function main(): void {
+  const input = readInput();
+  const trimmed = input.trim();
+  const sentence = trimmed.length > 0 ? trimmed : "The truth nobody wants to hear is the one that matters most.";
+  writeOutput(sentence + "\n");
+}
+
+main();
